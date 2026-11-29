@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>كابري للأندرويد · CAPRI Android</title>
+  <meta name="description" content="كابري، مساعدك الذكي من جامعة المعقل، على هاتفك الأندرويد: يعمل بلا إنترنت، يحلّل صور الأسئلة ويساعدك في الحل والبرمجة.">
+  <meta name="theme-color" content="#07080f">
+  <link rel="icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="shards" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="كابري">
+      <img src="img/icon.png" alt="" width="36" height="36">
+      <span><b>CAPRI</b> <i>Android</i></span>
+    </a>
+    <nav class="links">
+      <a href="#features">المميزات</a>
+      <a href="#versions">النسخ</a>
+      <a href="#install">التثبيت</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn btn--small" href="#download">حمّل الآن</a>
+  </header>
+
+  <main id="top">
+    <!-- ====== the hero: her, waving, glitching in ====== -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="eyebrow">جامعة المعقل · قسم هندسة الأمن السيبراني</p>
+        <h1 class="glitch" data-text="كابري على هاتفك">كابري على هاتفك</h1>
+        <p class="lead">مساعدك الذكي يعمل <b>بلا إنترنت</b>. صوّر سؤالك وكابري تحلّله وتشرح لك الحل خطوة بخطوة، وتساعدك في كتابة الأكواد وفهمها، أينما كنت.</p>
+        <div class="cta">
+          <a class="btn btn--big" href="#download" data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.3 6.6a.5.5 0 1 0-.9-.5l-1.7 3A10.4 10.4 0 0 0 12 8a10.4 10.4 0 0 0-4.7 1.1L5.6 6.1a.5.5 0 1 0-.9.5l1.7 2.9A9 9 0 0 0 2 16.6h20a9 9 0 0 0-4.4-7.1ZM7.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+            حمّل لـ Android
+          </a>
+          <a class="btn btn--ghost" href="#versions">اختر نسختك</a>
+        </div>
+        <ul class="chips">
+          <li>⚡ بلا إنترنت</li>
+          <li>📷 يحلّل الصور</li>
+          <li>💻 مساعد برمجي</li>
+          <li>🔒 خصوصيتك على هاتفك</li>
+        </ul>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring ring--2"></div>
+        <img class="capri" id="capri" src="img/intro-wave1.webp" alt="">
+        <img class="capri capri--ghost capri--red" src="img/intro-wave1.webp" alt="">
+        <img class="capri capri--ghost capri--green" src="img/intro-wave1.webp" alt="">
+        <div class="tag">CAPRI<span>online · offline</span></div>
+      </div>
+    </section>
+
+    <!-- ====== what she does ====== -->
+    <section id="features" class="section">
+      <h2 class="title"><span>ما الذي تفعله كابري؟</span></h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card__icon">📷</div>
+          <h3>صوّر السؤال، واحصل على الحل</h3>
+          <p>التقط صورة لسؤال من الكتاب أو الشاشة أو ورقة الواجب، وكابري تقرؤها وتشرح الحل خطوة بخطوة بالعربي.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">📴</div>
+          <h3>بلا إنترنت أبداً</h3>
+          <p>العقل كله داخل هاتفك. بعد تنزيل النسخة مرة واحدة، تعمل كابري في أي مكان: في القاعة، في السيارة، بلا باقة.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">💻</div>
+          <h3>مساعدك البرمجي</h3>
+          <p>Python و C++ و Java و HTML وغيرها: تكتب الكود، تشرحه، وتجد الخطأ في كودك وتصلحه معك.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🔒</div>
+          <h3>خصوصيتك كاملة</h3>
+          <p>صورك وأسئلتك لا تغادر هاتفك. لا حسابات، ولا خوادم، ولا تتبّع.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🎓</div>
+          <h3>بروح جامعة المعقل</h3>
+          <p>أسلوب أكاديمي رسمي، بالعربية الفصحى، مخصّص لطلبة الجامعة ولمادتك.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">💭</div>
+          <h3>تفكّر قبل أن تجيب</h3>
+          <p>شغّل «التفكير» للأسئلة الصعبة فتتأنى كابري في الحل، أو أطفئه لإجابات أسرع.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== the phone: the app, as it looks ====== -->
+    <section class="section showcase">
+      <div class="phone" aria-label="شكل التطبيق">
+        <div class="phone__screen">
+          <div class="app-top"><img src="img/face-look.png" alt=""><div><b>CAPRI</b><span>بلا إنترنت · Gemma 3</span></div></div>
+          <div class="bubble bubble--me"><img src="img/cutin-eyes.png" alt="" class="snap">حلّلي هذا السؤال</div>
+          <div class="bubble bubble--her">
+            <b>الحل:</b> نطبّق قانون نيوتن الثاني <code>F = m · a</code>
+            <br>١) الكتلة 5 kg، التسارع 2 m/s²
+            <br>٢) القوة = 5 × 2 = <b>10 N</b> ✓
+          </div>
+          <div class="typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="phone phone--2" aria-label="تنزيل النسخة داخل التطبيق">
+        <div class="phone__screen phone__screen--dl">
+          <img src="img/cutin-grin.png" alt="" class="dl-art">
+          <h4>تنزيل عقل كابري</h4>
+          <p>النسخة الكاملة · Gemma 3</p>
+          <div class="bar"><i id="demoBar"></i></div>
+          <div class="dl-meta"><span id="demoPct">0%</span><span id="demoSize">0 / 3.3 GB</span></div>
+          <small>يمكنك الإيقاف والمتابعة لاحقاً</small>
+        </div>
+      </div>
+      <div class="showcase__text">
+        <h2 class="title"><span>تطبيق بفخامة كابري</span></h2>
+        <p>نفس شخصية كابري على حاسبتك: الألوان، الحركة، الأيقونة. وتنزيل «العقل» يتم من داخل التطبيق نفسه، مثل ملفات الألعاب الكبيرة: يمكنك إيقافه ومتابعته، ويكمل من حيث توقف.</p>
+      </div>
+    </section>
+
+    <!-- ====== the two versions ====== -->
+    <section id="versions" class="section">
+      <h2 class="title"><span>اختر نسختك</span></h2>
+      <p class="sub">التطبيق نفسه صغير. بعد تثبيته يطلب منك تنزيل نسخة واحدة على الأقل من «عقل» كابري، من داخل التطبيق. ويمكنك تنزيل الاثنتين والتبديل بينهما.</p>
+      <div class="versions">
+        <article class="version">
+          <p class="version__tag">الخفيفة</p>
+          <h3>Qwen3 · 1.7B</h3>
+          <p class="version__size">≈ 1.1 GB</p>
+          <ul>
+            <li>✓ دردشة وشرح ومساعدة برمجية</li>
+            <li>✓ أسرع، ومناسبة للهواتف المتوسطة</li>
+            <li>✓ يحتاج 4 GB رام</li>
+            <li class="no">✗ لا يقرأ الصور، وأقل دقة في العربية من الكاملة</li>
+          </ul>
+        </article>
+        <article class="version version--best">
+          <p class="version__tag">الكاملة · الموصى بها</p>
+          <h3>Gemma 3 · 4B</h3>
+          <p class="version__size">≈ 3.3 GB</p>
+          <ul>
+            <li>✓ كل ما في الخفيفة</li>
+            <li>✓ <b>تحليل الصور</b>: صوّر السؤال واحصل على الحل</li>
+            <li>✓ يقرأ الجداول والمعادلات والكود في الصور</li>
+            <li>✓ يحتاج 6 GB رام على الأقل (8 GB أفضل)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== the download ====== -->
+    <section id="download" class="section download">
+      <h2 class="title"><span>حمّل كابري</span></h2>
+      <img src="img/intro-happy.webp" alt="" class="download__art" aria-hidden="true">
+      <p class="sub" id="dlNote">ملف التطبيق (APK) صغير، والنسخة تُنزَّل بعد التثبيت من داخل التطبيق.</p>
+      <a class="btn btn--big" href="downloads/capri-android.apk" data-download id="apkLink" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        تحميل التطبيق · APK
+      </a>
+      <p class="fine">Android 9 أو أحدث · معالج 64-bit · مساحة فارغة 2 إلى 5 GB</p>
+    </section>
+
+    <!-- ====== installing from Chrome ====== -->
+    <section id="install" class="section">
+      <h2 class="title"><span>التثبيت من Google Chrome</span></h2>
+      <ol class="steps">
+        <li><b>1</b><div><h4>حمّل الملف</h4><p>اضغط «تحميل التطبيق» من هذا الموقع في Chrome على هاتفك.</p></div></li>
+        <li><b>2</b><div><h4>اسمح بالتثبيت</h4><p>عند فتح الملف يسألك الهاتف: اختر «الإعدادات» ثم فعّل «السماح من هذا المصدر» لـ Chrome.</p></div></li>
+        <li><b>3</b><div><h4>ثبّت وافتح</h4><p>اضغط «تثبيت»، ثم افتح كابري. إن ظهر تحذير Play Protect فاختر «التثبيت على أي حال».</p></div></li>
+        <li><b>4</b><div><h4>نزّل عقلها</h4><p>داخل التطبيق اختر الخفيفة أو الكاملة أو كلتيهما، ويبدأ التنزيل. يُفضّل الواي فاي.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ====== questions ====== -->
+    <section id="faq" class="section faq">
+      <h2 class="title"><span>أسئلة شائعة</span></h2>
+      <details><summary>هل تحتاج كابري إنترنت؟</summary><p>فقط مرة واحدة لتنزيل النسخة من داخل التطبيق. بعدها تعمل بلا إنترنت تماماً.</p></details>
+      <details><summary>هل هاتفي يكفي؟</summary><p>الخفيفة تحتاج 4 GB رام، والكاملة 6 GB رام على الأقل (8 GB أفضل)، ومعالجاً 64-bit. التطبيق يفحص هاتفك قبل التنزيل ويقترح المناسبة له.</p></details>
+      <details><summary>انقطع التنزيل، هل أبدأ من جديد؟</summary><p>لا. يكمل التنزيل من حيث توقف، ويتحقق من سلامة الملف قبل استخدامه.</p></details>
+      <details><summary>هل تُرسل صوري لأي مكان؟</summary><p>لا. التحليل يحدث على هاتفك فقط.</p></details>
+      <details><summary>لماذا ليست في Google Play؟</summary><p>تُوزَّع الآن مباشرة من هذا الموقع. لذلك يطلب الهاتف السماح بالتثبيت من Chrome مرة واحدة.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="img/icon.png" alt="" width="40" height="40">
+    <p><b>CAPRI</b> · جامعة المعقل · قسم هندسة الأمن السيبراني · البصرة، العراق</p>
+    <p class="fine">تطوير Akio · شخصية كابري من عالم Cyberpunk: Edgerunners وحقوقها لأصحابها، وهذا مشروع طلابي غير تجاري.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
