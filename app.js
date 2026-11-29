@@ -2,7 +2,7 @@
 // Where the APK is. On GitHub, upload it to a Release of your repository and put that link here:
 //   https://github.com/USERNAME/REPOSITORY/releases/latest/download/capri-android.apk
 // ("latest" always gives the newest release, so new versions need no change here.)
-const APK_URL = 'downloads/capri-android.apk';
+const APK_URL = 'https://github.com/BlackBall-Akio/capri-android/releases/latest/download/capri-android.apk';
 // ===================================================================
 
 // Capri for Android, the download site: her wave (three drawings on threes), shards drifting, the demo
