@@ -1,6 +1,16 @@
 {
-  "updated": 1796078111395,
+  "updated": 1796078221672,
   "items": [
+    {
+      "id": "nmx3ulld4",
+      "kind": "info",
+      "title": "Capricorn",
+      "body": "تم إطلاق تطبيق Capricorn على اجهزة الاندرويد يمكنك زيارة قناتنا لرؤية اخر التحديثات",
+      "link": "https://t.me/BlackWallCTF",
+      "linkText": "قناتنا",
+      "date": 1796078221672,
+      "expires": 1796164621672
+    },
     {
       "id": "nmx3uj89v",
       "kind": "info",
