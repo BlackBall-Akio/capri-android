@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07080f">
+  <title>استوديو كابري</title>
+  <link rel="icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Capri's studio: where her owner publishes announcements to every phone. Night glass, her red, the
+       university's gold. Publishing writes news.json in the app's repository with the owner's own key. */
+    :root {
+      --bg: #07080f; --panel: #0c0e1c; --panel-2: #12152a; --line: rgba(255,255,255,.09);
+      --red: #ff1f55; --green: #21f07a; --blue: #2f7bff; --violet: #8b4dff; --gold: #e9cf94;
+      --ink: #f4f1ea; --muted: #9aa0b6; --r: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh; color: var(--ink); font: 400 16px/1.7 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background:
+        radial-gradient(900px 520px at 90% -10%, rgba(255,31,85,.20), transparent 60%),
+        radial-gradient(800px 600px at -10% 40%, rgba(139,77,255,.14), transparent 60%),
+        radial-gradient(800px 600px at 60% 120%, rgba(233,207,148,.10), transparent 60%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .35;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    svg { display: block; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    .wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 24px 16px 60px; }
+
+    /* ---------- the gate ---------- */
+    .gate { min-height: 100vh; display: grid; place-items: center; padding: 20px 16px; }
+    .gate-card {
+      width: 100%; max-width: 440px; padding: 34px 26px 28px; border-radius: 28px; text-align: center;
+      background: linear-gradient(180deg, rgba(20,23,44,.92), rgba(10,11,22,.96)); border: 1px solid rgba(233,207,148,.22);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,31,85,.06) inset; animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .mark { width: 74px; height: 74px; margin: 0 auto 12px; filter: drop-shadow(0 0 18px rgba(255,31,85,.45)); animation: float 4s ease-in-out infinite; }
+    .brand { font: 700 30px/1 'Chakra Petch', sans-serif; letter-spacing: .2em; margin: 6px 0 2px; text-shadow: 0 0 18px rgba(255,31,85,.7); }
+    .brand small { display: block; font: 800 14px 'Cairo'; letter-spacing: 0; color: var(--gold); margin-top: 10px; text-shadow: none; }
+    .gate p { color: var(--muted); font-size: 14.5px; margin: 14px 0 20px; }
+    .field { position: relative; text-align: right; margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .input, textarea, select {
+      width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 14px;
+      padding: 12px 14px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .input:focus, textarea:focus, select:focus { border-color: rgba(233,207,148,.6); box-shadow: 0 0 0 4px rgba(233,207,148,.1); background: rgba(255,255,255,.07); }
+    textarea { min-height: 130px; resize: vertical; line-height: 1.8; }
+    select { appearance: none; }
+    .check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin: 6px 0 18px; cursor: pointer; user-select: none; }
+    .check input { width: 18px; height: 18px; accent-color: var(--gold); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer;
+      padding: 13px 22px; border-radius: 16px; font-weight: 900; font-size: 16px; color: #fff;
+      background: linear-gradient(135deg, #ff3d6c, var(--red)); box-shadow: 0 10px 30px rgba(255,31,85,.35), 0 0 0 1px rgba(255,255,255,.18) inset;
+      transition: transform .15s, box-shadow .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,31,85,.45), 0 0 0 1px rgba(255,255,255,.25) inset; }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled] { opacity: .5; pointer-events: none; }
+    .btn.gold { color: #1a1408; background: linear-gradient(135deg, #fff1cf, var(--gold)); box-shadow: 0 10px 30px rgba(233,207,148,.25); }
+    .btn.ghost { background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
+    .btn.danger { background: rgba(255,31,85,.12); color: #ff8aa6; box-shadow: 0 0 0 1px rgba(255,31,85,.45) inset; }
+    .btn.block { width: 100%; }
+    .btn.sm { padding: 8px 14px; font-size: 13.5px; border-radius: 12px; }
+    .help { margin-top: 18px; text-align: right; font-size: 13px; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+    .help summary { cursor: pointer; color: var(--gold); font-weight: 800; }
+    .help ol { margin: 8px 0 0; padding-right: 18px; }
+    .help a { color: #8fb6ff; }
+    .err { color: #ff8aa6; font-size: 14px; min-height: 22px; margin-top: 10px; }
+
+    /* ---------- the studio ---------- */
+    .top { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; animation: rise .6s both; }
+    .top .mark { width: 46px; height: 46px; margin: 0; }
+    .top h1 { margin: 0; font: 700 22px/1.2 'Chakra Petch', 'Cairo'; letter-spacing: .12em; }
+    .top h1 small { display: block; font: 800 13px 'Cairo'; letter-spacing: 0; color: var(--gold); }
+    .top .sp { flex: 1; }
+    .who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 6px 6px 6px 12px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .who:empty { display: none; }
+    .who img { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat {
+      position: relative; overflow: hidden; padding: 16px; border-radius: var(--r); background: linear-gradient(180deg, rgba(20,23,44,.85), rgba(12,13,26,.9));
+      border: 1px solid var(--line); animation: rise .6s both;
+    }
+    .stat::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--c, var(--gold)); opacity: .8; }
+    .stat .k { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .stat .v { font: 700 28px/1.3 'Chakra Petch', 'Cairo'; margin-top: 6px; color: #fff; }
+    .stat .v small { font: 600 13px 'Cairo'; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 18px; align-items: start; }
+    .panel { background: linear-gradient(180deg, rgba(18,21,40,.9), rgba(10,11,22,.94)); border: 1px solid rgba(233,207,148,.14); border-radius: 24px; padding: 20px; animation: rise .7s both; }
+    .panel h2 { margin: 0 0 4px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .panel .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
+    .kinds { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+    .kind {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 16px; cursor: pointer;
+      background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); font-size: 12.5px; font-weight: 800; color: var(--muted);
+      transition: all .2s;
+    }
+    .kind:hover { transform: translateY(-2px); }
+    .kind.on { color: #fff; border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 4px 0 16px; }
+    .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 700; user-select: none; }
+    .switch input { display: none; }
+    .switch i { width: 42px; height: 24px; border-radius: 99px; background: rgba(255,255,255,.12); position: relative; transition: background .2s; }
+    .switch i::after { content: ''; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+    .switch input:checked + i { background: var(--gold); }
+    .switch input:checked + i::after { transform: translateX(-18px); }
+    .count { font-size: 12px; color: var(--muted); text-align: left; direction: ltr; margin-top: -6px; margin-bottom: 8px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* the phone, showing the announcement as students will see it */
+    .phone {
+      width: 100%; max-width: 360px; margin: 0 auto; padding: 14px; border-radius: 38px; background: #04050b;
+      border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 60px rgba(255,31,85,.12);
+    }
+    .screen { border-radius: 28px; overflow: hidden; background: radial-gradient(400px 300px at 80% 0%, rgba(255,31,85,.25), transparent 60%), radial-gradient(400px 300px at 0% 100%, rgba(139,77,255,.25), transparent 60%), #070812; padding: 40px 14px 18px; min-height: 420px; display: flex; flex-direction: column; justify-content: center; }
+    .from { display: flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 900; font-size: 13px; margin-bottom: 10px; }
+    .from svg { width: 22px; height: 22px; }
+    .ncard { position: relative; overflow: hidden; border-radius: 20px; padding: 16px; background: rgba(14,16,32,.96); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+    .ncard::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 3px; background: var(--c); }
+    .nhead { display: flex; align-items: center; gap: 10px; }
+    .nicon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); color: var(--c); }
+    .nkind { color: var(--c); font-weight: 900; font-size: 13px; }
+    .nwhen { color: var(--muted); font-size: 11.5px; }
+    .ntitle { font-weight: 900; font-size: 19px; line-height: 1.5; margin: 12px 0 4px; color: #fff; word-break: break-word; }
+    .nbody { color: #d6d9e6; font-size: 14.5px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+    .nlink { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: var(--c); font-weight: 900; font-size: 13.5px; }
+    .okbtn { margin-top: 12px; text-align: center; padding: 12px; border-radius: 16px; font-weight: 900; color: #1a1408; background: var(--gold); }
+    .empty-prev { color: var(--muted); text-align: center; font-size: 14px; }
+
+    .list { display: grid; gap: 12px; }
+    .item { position: relative; border-radius: 20px; padding: 14px 16px; background: rgba(255,255,255,.03); border: 1px solid var(--line); animation: rise .5s both; }
+    .item::before { content: ''; position: absolute; top: 14px; bottom: 14px; right: 0; width: 3px; border-radius: 3px; background: var(--c); }
+    .item .t { font-weight: 900; font-size: 16px; margin: 4px 0 2px; }
+    .item .b { color: var(--muted); font-size: 13.5px; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+    .chip { padding: 2px 10px; border-radius: 99px; font-weight: 800; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+    .chip.dim { --c: #9aa0b6; }
+    .item .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .none { text-align: center; color: var(--muted); padding: 30px 10px; }
+    .none svg { margin: 0 auto 10px; opacity: .6; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 140%); z-index: 50; display: flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border-radius: 16px; font-weight: 800; background: #12152a; border: 1px solid rgba(233,207,148,.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5); transition: transform .45s cubic-bezier(.2,1.3,.4,1); max-width: calc(100vw - 32px);
+    }
+    .toast.on { transform: translate(-50%, 0); }
+    .toast.bad { border-color: rgba(255,31,85,.6); color: #ffb3c4; }
+    .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.25); border-top-color: currentColor; animation: spin .8s linear infinite; }
+    .hidden { display: none !important; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes float { 50% { transform: translateY(-6px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 520px) { .kinds { grid-template-columns: repeat(3, minmax(0,1fr)); } .row2 { grid-template-columns: 1fr; } .who span { display: none; } .stat .v { font-size: 23px; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1f55"/><stop offset="1" stop-color="#e9cf94"/></linearGradient>
+      <symbol id="i-mark" viewBox="0 0 32 32"><path d="M16 2 28 9v14l-12 7L4 23V9z" fill="none" stroke="url(#mk)" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.5 22c0-6 2-10.5 7.5-13 2.6-1.2 4.6-1 5.6.4-2.6-.2-5 .8-6.6 2.8-1.8 2.2-2.6 5.6-2.6 9.8z" fill="url(#mk)"/><path d="M12.4 13.6 9.6 10.2l3.6 1.4z" fill="#e9cf94"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l9 5V5L7 10z"/><path d="M7 14l1.4 5h2.4L10 14.6"/><path d="M19 9.4a3.6 3.6 0 0 1 0 5.2" stroke="#ff1f55"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v11.6M7.4 10.8 12 15.4l4.6-4.6M4.5 19.8h15"/></g></symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 21 19.4H3z" stroke-width="1.9"/><path d="M12 9.6v4.6" stroke-width="2.2"/><path d="M12 16.9h.01" stroke-width="2.8"/></g></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.4" width="16" height="14.6" rx="2.2"/><path d="M4 10h16M8.4 3.4v4m7.2-4v4"/></g><path d="M14.6 14.2h2.2v2.2h-2.2z" fill="#ff1f55"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.8"/><path d="M3.4 9h17.2M12 9v11M12 9c-1.8-3.6-5.4-4-5.4-1.8S10 9 12 9Zm0 0c1.8-3.6 5.4-4 5.4-1.8S14 9 12 9Z"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.8 12h16.4M12 3.6c2.3 2.4 3.4 5.2 3.4 8.4s-1.1 6-3.4 8.4c-2.3-2.4-3.4-5.2-3.4-8.4S9.7 6 12 3.6Z"/></g></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.4" width="14" height="10" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></g><path d="M12 14.2v2.4" stroke="#ff1f55" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 20.5 3.6 15 20.4l-3.4-7.1-8.1-2.1Z"/><path d="M11.6 13.3 20.5 3.6"/></g></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.8h15M9.5 6.8V4.5h5v2.3M6.5 6.8l.9 12.4a1.6 1.6 0 0 0 1.6 1.4h6a1.6 1.6 0 0 0 1.6-1.4l.9-12.4M10.2 10.5v6m3.6-6v6"/></g></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M15.6 4.6 19.4 8.4 9 18.8l-4.6.8.8-4.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.6h6l-1 5.4 3.4 3.4H6.6L10 9zM12 12.4v8"/></g></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10m-3.4-3.6L20.2 12l-3.6 3.6"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.8 12.6 4.6 4.6 9.8-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.4"/><path d="M3.4 19.6c.6-3.2 2.8-5 5.6-5s5 1.8 5.6 5M15.6 5.4a3.2 3.2 0 0 1 0 6.2M17.4 14.8c1.8.6 3 2.2 3.3 4.8"/></g></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 12.4V4.6h7.8l9 9-7.8 7.8z"/><circle cx="8" cy="9" r="1.3"/></g></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 2"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- the gate: the owner's own GitHub key, kept on this device only -->
+  <section class="gate" id="gate">
+    <div class="gate-card">
+      <svg class="mark"><use href="#i-mark"/></svg>
+      <div class="brand">CAPRI<small>استوديو المالك · بث الإعلانات</small></div>
+      <p>من هنا تنشر الإعلانات والتنبيهات، فتظهر في تطبيق كابري عند كل الطلاب لحظة اتصالهم بالإنترنت.</p>
+      <div class="field">
+        <label for="token">مفتاح الدخول (GitHub Token)</label>
+        <input class="input" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" dir="ltr">
+      </div>
+      <label class="check"><input type="checkbox" id="remember" checked> تذكّرني على هذا الجهاز</label>
+      <button class="btn block" id="enter"><svg width="20" height="20"><use href="#i-lock"/></svg> دخول</button>
+      <div class="err" id="gateErr"></div>
+      <details class="help">
+        <summary>كيف أحصل على المفتاح؟ (مرة واحدة فقط)</summary>
+        <ol>
+          <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح في GitHub</a> وأنت مسجّل بحسابك.</li>
+          <li>الاسم: «استوديو كابري»، والمدة كما تريد.</li>
+          <li>في Repository access اختر <b>Only select repositories</b> ثم <b>capri-android</b>.</li>
+          <li>في Permissions ← Repository permissions اجعل <b>Contents</b> على <b>Read and write</b>.</li>
+          <li>اضغط Generate token، وانسخ المفتاح والصقه هنا.</li>
+        </ol>
+        المفتاح يبقى في متصفحك فقط، ولا يُرسل إلا إلى GitHub. بدونه لا يستطيع أحد النشر حتى لو عرف رابط هذه الصفحة.
+      </details>
+    </div>
+  </section>
+
+  <!-- the studio -->
+  <div class="wrap hidden" id="studio">
+    <header class="top">
+      <svg class="mark"><use href="#i-mark"/></svg>
+      <h1>CAPRI STUDIO<small>بث الإعلانات إلى كل الهواتف</small></h1>
+      <div class="sp"></div>
+      <div class="who" id="who"></div>
+      <button class="btn ghost sm" id="logout" title="خروج"><svg width="18" height="18"><use href="#i-out"/></svg><span>خروج</span></button>
+    </header>
+
+    <section class="stats">
+      <div class="stat" style="--c:var(--green)"><div class="k"><svg width="18" height="18" style="color:var(--green)"><use href="#i-download"/></svg> مرات التنزيل</div><div class="v" id="sDl">—</div></div>
+      <div class="stat" style="--c:var(--gold);animation-delay:.05s"><div class="k"><svg width="18" height="18" style="color:var(--gold)"><use href="#i-tag"/></svg> آخر إصدار</div><div class="v" id="sVer">—</div></div>
+      <div class="stat" style="--c:var(--red);animation-delay:.1s"><div class="k"><svg width="18" height="18" style="color:var(--red)"><use href="#i-megaphone"/></svg> إعلانات فعّالة</div><div class="v" id="sLive">—</div></div>
+      <div class="stat" style="--c:var(--violet);animation-delay:.15s"><div class="k"><svg width="18" height="18" style="color:#b18cff"><use href="#i-clock"/></svg> آخر نشر</div><div class="v" id="sLast" style="font-size:17px">—</div></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2><svg width="22" height="22" style="color:var(--gold)"><use href="#i-megaphone"/></svg> <span id="formTitle">إعلان جديد</span></h2>
+        <p class="sub">اكتب الإعلان واختر نوعه. يظهر للطلاب كنافذة فخمة عند فتح التطبيق (إذا كان مهماً أو مثبّتاً) وفي صفحة «الإعلانات».</p>
+        <div class="kinds" id="kinds"></div>
+        <div class="field"><label for="fTitle">العنوان</label><input class="input" id="fTitle" maxlength="90" placeholder="مثال: نسخة جديدة من كابري متاحة الآن"></div>
+        <div class="count" id="cTitle">0 / 90</div>
+        <div class="field"><label for="fBody">النص</label><textarea id="fBody" maxlength="1200" placeholder="تفاصيل الإعلان…"></textarea></div>
+        <div class="count" id="cBody">0 / 1200</div>
+        <div class="row2">
+          <div class="field"><label for="fLink">رابط (اختياري)</label><input class="input" id="fLink" dir="ltr" placeholder="https://…"></div>
+          <div class="field"><label for="fLinkText">نص زر الرابط</label><input class="input" id="fLinkText" maxlength="30" placeholder="افتح الرابط"></div>
+        </div>
+        <div class="opts">
+          <label class="switch"><input type="checkbox" id="fPin"><i></i> تثبيت في الأعلى</label>
+          <label class="switch" style="gap:8px">ينتهي بعد
+            <select id="fExp" style="width:auto;padding:7px 12px;border-radius:10px">
+              <option value="0">بلا انتهاء</option><option value="1">يوم</option><option value="3">٣ أيام</option><option value="7">أسبوع</option><option value="30">شهر</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn" id="publish"><svg width="20" height="20"><use href="#i-send"/></svg> <span id="pubText">انشر لكل الطلاب</span></button>
+          <button class="btn ghost hidden" id="cancelEdit">إلغاء التعديل</button>
+        </div>
+      </section>
+
+      <section class="panel" style="animation-delay:.08s">
+        <h2>هكذا تظهر على الهاتف</h2>
+        <p class="sub">معاينة حيّة لما سيراه الطالب.</p>
+        <div class="phone"><div class="screen" id="preview"></div></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:18px;animation-delay:.12s">
+      <h2><svg width="20" height="20" style="color:var(--gold)"><use href="#i-check"/></svg> الإعلانات المنشورة</h2>
+      <p class="sub">عدّل أو ثبّت أو احذف. الحذف يخفي الإعلان من كل الهواتف عند اتصالها بالإنترنت.</p>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---------- where announcements live: news.json in the app's repository ----------
+    const OWNER = 'BlackBall-Akio', REPO = 'capri-android', PATH = 'news.json', BRANCH = 'main';
+    const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+    const KINDS = {
+      info:   { label: 'إعلان',       icon: 'megaphone', color: '#e9cf94' },
+      update: { label: 'تحديث',       icon: 'download',  color: '#21f07a' },
+      alert:  { label: 'تنبيه مهم',   icon: 'warning',   color: '#ff1f55' },
+      event:  { label: 'فعالية',      icon: 'calendar',  color: '#8b4dff' },
+      gift:   { label: 'ميزة جديدة',  icon: 'gift',      color: '#2f7bff' },
+    };
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const icon = (name, size = 20) => `<svg width="${size}" height="${size}"><use href="#i-${name}"/></svg>`;
+
+    let token = null, items = [], sha = null, kind = 'info', editing = null;
+
+    const store = {
+      get() { try { return localStorage.getItem('capri.studio') || sessionStorage.getItem('capri.studio'); } catch { return null; } },
+      set(t, keep) { try { (keep ? localStorage : sessionStorage).setItem('capri.studio', t); } catch {} },
+      clear() { try { localStorage.removeItem('capri.studio'); sessionStorage.removeItem('capri.studio'); } catch {} },
+    };
+
+    async function gh(path, opts = {}) {
+      const res = await fetch(path.startsWith('http') ? path : `${API}${path}`, {
+        ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
+      });
+      return res;
+    }
+
+    // text <-> base64, Arabic included
+    const toB64 = (s) => { const b = new TextEncoder().encode(s); let x = ''; b.forEach((c) => { x += String.fromCharCode(c); }); return btoa(x); };
+    const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+
+    function toast(msg, bad) {
+      const t = $('toast');
+      t.className = `toast on${bad ? ' bad' : ''}`;
+      t.innerHTML = `${bad ? icon('warning', 20) : icon('check', 20)}<span>${esc(msg)}</span>`;
+      clearTimeout(toast.t); toast.t = setTimeout(() => { t.className = 'toast'; }, 3600);
+    }
+
+    // ---------- the gate ----------
+    async function enter(t, keep) {
+      token = t.trim();
+      const err = $('gateErr'); err.textContent = '';
+      const btn = $('enter'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> جارٍ التحقق…';
+      try {
+        const res = await gh('');
+        if (res.status === 401) throw new Error('المفتاح غير صحيح أو منتهي الصلاحية.');
+        if (!res.ok) throw new Error('تعذّر الوصول إلى GitHub. تحقق من الإنترنت.');
+        const repo = await res.json();
+        if (!repo.permissions?.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على capri-android.');
+        store.set(token, keep);
+        const me = await gh('https://api.github.com/user').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        $('who').innerHTML = me ? `<img src="${esc(me.avatar_url)}" alt=""><span>${esc(me.login)}</span>` : '<span>المالك</span>';
+        $('gate').classList.add('hidden');
+        $('studio').classList.remove('hidden');
+        await Promise.all([load(), stats()]);
+      } catch (e) {
+        token = null; store.clear();
+        err.textContent = e.message || String(e);
+      } finally {
+        btn.disabled = false; btn.innerHTML = `${icon('lock')} دخول`;
+      }
+    }
+    $('enter').onclick = () => { const t = $('token').value; if (t.trim()) enter(t, $('remember').checked); };
+    $('token').onkeydown = (e) => { if (e.key === 'Enter') $('enter').click(); };
+    $('logout').onclick = () => { store.clear(); location.reload(); };
+
+    // ---------- reading and writing news.json ----------
+    async function load() {
+      const res = await gh(`/contents/${PATH}?ref=${BRANCH}&t=${Date.now()}`);
+      if (res.status === 404) { items = []; sha = null; }
+      else if (res.ok) { const f = await res.json(); sha = f.sha; try { const d = JSON.parse(fromB64(f.content)); items = Array.isArray(d) ? d : d.items || []; } catch { items = []; } }
+      else throw new Error('تعذّرت قراءة الإعلانات.');
+      render();
+    }
+
+    async function save(next, message) {
+      const body = { message, branch: BRANCH, content: toB64(`${JSON.stringify({ updated: Date.now(), items: next }, null, 2)}\n`) };
+      if (sha) body.sha = sha;
+      let res = await gh(`/contents/${PATH}`, { method: 'PUT', body: JSON.stringify(body) });
+      if (res.status === 409 || res.status === 422) { await load(); if (sha) body.sha = sha; res = await gh(`/contents/${PATH}`, { method: 'PUT', body: JSON.stringify(body) }); }
+      if (!res.ok) throw new Error('تعذّر النشر. تحقق من صلاحية المفتاح.');
+      sha = (await res.json()).content.sha;
+      items = next;
+      render();
+    }
+
+    async function stats() {
+      try {
+        const rel = await gh('/releases?per_page=100').then((r) => r.json());
+        const total = rel.reduce((s, r) => s + (r.assets || []).reduce((a, x) => a + (x.download_count || 0), 0), 0);
+        countUp($('sDl'), total);
+        $('sVer').textContent = rel[0]?.tag_name || '—';
+      } catch {}
+    }
+    function countUp(el, n) { const t0 = performance.now(); const step = (t) => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString('ar'); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+
+    // ---------- the form ----------
+    function drawKinds() {
+      $('kinds').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button class="kind${k === kind ? ' on' : ''}" data-k="${k}" style="--c:${v.color}"><span style="color:${v.color}">${icon(v.icon, 24)}</span>${v.label}</button>`).join('');
+      $('kinds').querySelectorAll('.kind').forEach((b) => { b.onclick = () => { kind = b.dataset.k; drawKinds(); preview(); }; });
+    }
+    const form = () => ({
+      title: $('fTitle').value.trim(), body: $('fBody').value.trim(), link: $('fLink').value.trim(), linkText: $('fLinkText').value.trim(),
+      pinned: $('fPin').checked, days: Number($('fExp').value),
+    });
+
+    function card(n) {
+      const k = KINDS[n.kind] || KINDS.info;
+      return `<div class="ncard" style="--c:${k.color}">
+        <div class="nhead"><div class="nicon">${icon(k.icon, 20)}</div><div><div class="nkind">${k.label}${n.pinned ? ' · مثبّت' : ''}</div><div class="nwhen">الآن</div></div></div>
+        <div class="ntitle">${esc(n.title)}</div>${n.body ? `<div class="nbody">${esc(n.body)}</div>` : ''}
+        ${n.link ? `<div class="nlink">${icon('globe', 16)}${esc(n.linkText || 'افتح الرابط')}</div>` : ''}
+      </div>`;
+    }
+    function preview() {
+      const f = form();
+      $('cTitle').textContent = `${$('fTitle').value.length} / 90`;
+      $('cBody').textContent = `${$('fBody').value.length} / 1200`;
+      $('preview').innerHTML = f.title
+        ? `<div class="from"><svg><use href="#i-mark"/></svg> رسالة من فريق كابري</div>${card({ ...f, kind })}<div class="okbtn">حسناً</div>`
+        : '<div class="empty-prev">اكتب عنواناً لترى المعاينة</div>';
+    }
+    ['fTitle', 'fBody', 'fLink', 'fLinkText', 'fPin', 'fExp'].forEach((id) => { $(id).addEventListener('input', preview); $(id).addEventListener('change', preview); });
+
+    function resetForm() {
+      editing = null; kind = 'info';
+      ['fTitle', 'fBody', 'fLink', 'fLinkText'].forEach((id) => { $(id).value = ''; });
+      $('fPin').checked = false; $('fExp').value = '0';
+      $('formTitle').textContent = 'إعلان جديد'; $('pubText').textContent = 'انشر لكل الطلاب';
+      $('cancelEdit').classList.add('hidden');
+      drawKinds(); preview();
+    }
+    $('cancelEdit').onclick = resetForm;
+
+    $('publish').onclick = async () => {
+      const f = form();
+      if (!f.title) { toast('اكتب عنواناً للإعلان', true); $('fTitle').focus(); return; }
+      if (f.link && !/^https?:\/\//i.test(f.link)) { toast('الرابط يجب أن يبدأ بـ https://', true); return; }
+      const btn = $('publish'); btn.disabled = true; const was = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> جارٍ النشر…';
+      try {
+        const now = Date.now();
+        const n = {
+          id: editing?.id || `n${now.toString(36)}`, kind, title: f.title, body: f.body || undefined,
+          link: f.link || undefined, linkText: f.link ? (f.linkText || undefined) : undefined,
+          pinned: f.pinned || undefined, date: editing?.date || now, expires: f.days ? now + f.days * 86400000 : undefined,
+        };
+        // an edited announcement gets a new id, so phones that already read it see it again
+        if (editing) n.id = `${editing.id.split('_')[0]}_${now.toString(36)}`;
+        const next = editing ? items.map((x) => (x.id === editing.id ? n : x)) : [n, ...items];
+        await save(next, editing ? `Studio: edit «${f.title}»` : `Studio: announce «${f.title}»`);
+        toast(editing ? 'تم تحديث الإعلان' : 'تم النشر. يصل الطلاب خلال دقائق.');
+        resetForm();
+      } catch (e) { toast(e.message, true); }
+      finally { btn.disabled = false; btn.innerHTML = was; }
+    };
+
+    // ---------- the published list ----------
+    function render() {
+      const now = Date.now();
+      const live = items.filter((n) => !n.expires || n.expires > now);
+      $('sLive').textContent = live.length.toLocaleString('ar');
+      const last = items.reduce((m, n) => Math.max(m, n.date || 0), 0);
+      $('sLast').textContent = last ? new Date(last).toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+      const list = $('list');
+      if (!items.length) { list.innerHTML = `<div class="none">${icon('megaphone', 40)}لم تنشر أي إعلان بعد.</div>`; return; }
+      list.innerHTML = items.map((n, i) => {
+        const k = KINDS[n.kind] || KINDS.info;
+        const expired = n.expires && n.expires <= now;
+        return `<div class="item" style="--c:${k.color};animation-delay:${i * 0.04}s">
+          <div class="meta"><span class="chip">${k.label}</span>${n.pinned ? '<span class="chip" style="--c:#e9cf94">مثبّت</span>' : ''}${expired ? '<span class="chip dim">منتهٍ</span>' : ''}<span style="color:var(--muted)">${new Date(n.date).toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' })}</span></div>
+          <div class="t">${esc(n.title)}</div>${n.body ? `<div class="b">${esc(n.body)}</div>` : ''}
+          <div class="acts">
+            <button class="btn ghost sm" data-a="edit" data-id="${esc(n.id)}">${icon('edit', 16)} تعديل</button>
+            <button class="btn ghost sm" data-a="pin" data-id="${esc(n.id)}">${icon('pin', 16)} ${n.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+            <button class="btn danger sm" data-a="del" data-id="${esc(n.id)}">${icon('trash', 16)} حذف</button>
+          </div>
+        </div>`;
+      }).join('');
+      list.querySelectorAll('button[data-a]').forEach((b) => { b.onclick = () => act(b.dataset.a, b.dataset.id, b); });
+    }
+
+    async function act(a, id, b) {
+      const n = items.find((x) => x.id === id);
+      if (!n) return;
+      if (a === 'edit') {
+        editing = n; kind = n.kind || 'info';
+        $('fTitle').value = n.title || ''; $('fBody').value = n.body || ''; $('fLink').value = n.link || ''; $('fLinkText').value = n.linkText || '';
+        $('fPin').checked = Boolean(n.pinned); $('fExp').value = '0';
+        $('formTitle').textContent = 'تعديل إعلان'; $('pubText').textContent = 'حفظ التعديل';
+        $('cancelEdit').classList.remove('hidden');
+        drawKinds(); preview(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (a === 'del' && !confirm(`حذف «${n.title}» من كل الهواتف؟`)) return;
+      b.disabled = true;
+      try {
+        if (a === 'del') { await save(items.filter((x) => x.id !== id), `Studio: remove «${n.title}»`); toast('تم الحذف'); }
+        if (a === 'pin') { await save(items.map((x) => (x.id === id ? { ...x, pinned: !x.pinned || undefined } : x)), `Studio: pin «${n.title}»`); toast(n.pinned ? 'أُلغي التثبيت' : 'تم التثبيت'); }
+      } catch (e) { toast(e.message, true); b.disabled = false; }
+    }
+
+    drawKinds(); preview();
+    const saved = store.get();
+    if (saved) enter(saved, Boolean(localStorage.getItem('capri.studio')));
+  </script>
+</body>
+</html>

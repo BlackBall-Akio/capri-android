@@ -352,3 +352,9 @@ img { max-width: 100%; }
   background: rgba(33, 240, 122, 0.08); border: 1px solid rgba(33, 240, 122, 0.35); color: var(--muted); font-weight: 700; }
 .dl-count b { color: #21f07a; font-size: 1.35em; font-variant-numeric: tabular-nums; }
 .dl-count[hidden] { display: none; }
+
+/* the Telegram channel button: Telegram's blue, in Capri's glass */
+.btn--tg { background: rgba(42,171,238,.12); color: #fff; border: 1px solid rgba(42,171,238,.55); box-shadow: 0 8px 26px rgba(42,171,238,.18); }
+.btn--tg:hover { background: rgba(42,171,238,.2); box-shadow: 0 10px 30px rgba(42,171,238,.3); }
+.btn--tg svg { width: 24px; height: 24px; flex: none; }
+.foot .btn--tg { margin: 8px auto 4px; }
