@@ -346,3 +346,9 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* how many times the APK was downloaded (GitHub's own count, all releases) */
+.dl-count { margin: 18px auto 0; display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 18px; border-radius: 999px;
+  background: rgba(33, 240, 122, 0.08); border: 1px solid rgba(33, 240, 122, 0.35); color: var(--muted); font-weight: 700; }
+.dl-count b { color: #21f07a; font-size: 1.35em; font-variant-numeric: tabular-nums; }
+.dl-count[hidden] { display: none; }

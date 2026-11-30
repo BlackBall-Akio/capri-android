@@ -106,3 +106,22 @@ document.querySelectorAll('[data-download]').forEach((a) => {
   });
 });
 if (!isAndroid) document.getElementById('dlNote').textContent = 'أنت على حاسبة: افتح هذا الموقع من Chrome على هاتفك الأندرويد لتثبيت التطبيق.';
+
+// ---------- how many downloads: GitHub counts each APK download; the sum of every release ----------
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/BlackBall-Akio/capri-android/releases?per_page=100');
+    if (!r.ok) return;
+    const total = (await r.json()).reduce((n, rel) => n + (rel.assets || []).reduce((m, x) => m + (x.download_count || 0), 0), 0);
+    if (!total) return;
+    const el = document.getElementById('dlNum');
+    document.getElementById('dlCount').hidden = false;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 1200);
+      el.textContent = Math.round(total * (1 - (1 - k) ** 3)).toLocaleString('ar');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  } catch { /* offline or rate-limited: no counter */ }
+})();
