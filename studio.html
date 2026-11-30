@@ -216,7 +216,7 @@
           <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح في GitHub</a> وأنت مسجّل بحسابك.</li>
           <li>الاسم: «استوديو كابري»، والمدة كما تريد.</li>
           <li>في Repository access اختر <b>Only select repositories</b> ثم <b>capri-android</b>.</li>
-          <li>في Permissions ← Repository permissions اجعل <b>Contents</b> على <b>Read and write</b>.</li>
+          <li>في Permissions ← Repository permissions اجعل <b>Contents</b> على <b>Read and write</b> (مهم: الافتراضي Read-only ولا يكفي للنشر).</li>
           <li>اضغط Generate token، وانسخ المفتاح والصقه هنا.</li>
         </ol>
         المفتاح يبقى في متصفحك فقط، ولا يُرسل إلا إلى GitHub. بدونه لا يستطيع أحد النشر حتى لو عرف رابط هذه الصفحة.
@@ -318,11 +318,24 @@
     const toB64 = (s) => { const b = new TextEncoder().encode(s); let x = ''; b.forEach((c) => { x += String.fromCharCode(c); }); return btoa(x); };
     const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
 
+    // what GitHub said, in words the owner can act on
+    async function why(res) {
+      let msg = '';
+      try { msg = (await res.json()).message || ''; } catch {}
+      if (res.status === 401) return 'المفتاح منتهي الصلاحية أو غير صحيح. أنشئ مفتاحاً جديداً.';
+      if (res.status === 403 || res.status === 404) {
+        return 'المفتاح لا يملك صلاحية الكتابة. في صفحة المفتاح على GitHub: Repository access ← اختر capri-android، وPermissions ← Contents ← Read and write، ثم احفظ (Update) أو أنشئ مفتاحاً جديداً.'
+          + (msg ? ` (GitHub: ${msg})` : '');
+      }
+      if (res.status === 409 || res.status === 422) return 'تغيّرت الإعلانات من مكان آخر في نفس اللحظة. أعد المحاولة.';
+      return `تعذّر النشر (${res.status}${msg ? `: ${msg}` : ''}).`;
+    }
+
     function toast(msg, bad) {
       const t = $('toast');
       t.className = `toast on${bad ? ' bad' : ''}`;
       t.innerHTML = `${bad ? icon('warning', 20) : icon('check', 20)}<span>${esc(msg)}</span>`;
-      clearTimeout(toast.t); toast.t = setTimeout(() => { t.className = 'toast'; }, 3600);
+      clearTimeout(toast.t); toast.t = setTimeout(() => { t.className = 'toast'; }, bad ? 9000 : 3600);
     }
 
     // ---------- the gate ----------
@@ -335,7 +348,12 @@
         if (res.status === 401) throw new Error('المفتاح غير صحيح أو منتهي الصلاحية.');
         if (!res.ok) throw new Error('تعذّر الوصول إلى GitHub. تحقق من الإنترنت.');
         const repo = await res.json();
-        if (!repo.permissions?.push) throw new Error('هذا المفتاح لا يملك صلاحية الكتابة على capri-android.');
+        if (!repo.permissions?.push) throw new Error('حسابك لا يملك صلاحية الكتابة على capri-android.');
+        // The account's rights say nothing of the key's own: a key made with Contents «Read-only» got in, then
+        // failed to publish. Tested here without writing anything: a write with a made-up version is refused
+        // as a conflict (409/422) when the key may write, and as forbidden (403/404) when it may not.
+        const probe = await gh(`/contents/${PATH}`, { method: 'PUT', body: JSON.stringify({ message: 'check', branch: BRANCH, content: 'e30=', sha: '0000000000000000000000000000000000000000' }) });
+        if (probe.status === 403 || probe.status === 404) throw new Error(await why(probe));
         store.set(token, keep);
         const me = await gh('https://api.github.com/user').then((r) => (r.ok ? r.json() : null)).catch(() => null);
         $('who').innerHTML = me ? `<img src="${esc(me.avatar_url)}" alt=""><span>${esc(me.login)}</span>` : '<span>المالك</span>';
@@ -367,7 +385,7 @@
       if (sha) body.sha = sha;
       let res = await gh(`/contents/${PATH}`, { method: 'PUT', body: JSON.stringify(body) });
       if (res.status === 409 || res.status === 422) { await load(); if (sha) body.sha = sha; res = await gh(`/contents/${PATH}`, { method: 'PUT', body: JSON.stringify(body) }); }
-      if (!res.ok) throw new Error('تعذّر النشر. تحقق من صلاحية المفتاح.');
+      if (!res.ok) throw new Error(await why(res));
       sha = (await res.json()).content.sha;
       items = next;
       render();
