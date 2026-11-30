@@ -1,4 +1,15 @@
 {
-  "updated": 0,
-  "items": []
+  "updated": 1796078111395,
+  "items": [
+    {
+      "id": "nmx3uj89v",
+      "kind": "info",
+      "title": "Capri",
+      "body": "تم إطلاق تطبيق Capricorn على اجهزة الاندرويد يمكنك زيارة قناتنا لرؤية اخر التحديثات",
+      "link": "https://t.me/BlackWallCTF",
+      "linkText": "قناتنا عبر التليجرام",
+      "pinned": true,
+      "date": 1796078111395
+    }
+  ]
 }
