@@ -1,0 +1,10 @@
+// Cloudflare serves this site as it is (static files, no build): capri-almaaqal on workers.dev.
+// GitHub Pages keeps serving it too; both update on every push.
+{
+  "name": "capri-almaaqal",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
