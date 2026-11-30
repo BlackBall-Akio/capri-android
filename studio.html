@@ -73,6 +73,7 @@
     .btn.ghost { background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
     .btn.danger { background: rgba(255,31,85,.12); color: #ff8aa6; box-shadow: 0 0 0 1px rgba(255,31,85,.45) inset; }
     .btn.block { width: 100%; }
+    .btn.busy svg { animation: spin .9s linear infinite; }
     .btn.sm { padding: 8px 14px; font-size: 13.5px; border-radius: 12px; }
     .help { margin-top: 18px; text-align: right; font-size: 13px; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
     .help summary { cursor: pointer; color: var(--gold); font-weight: 800; }
@@ -443,7 +444,8 @@
       const f = form();
       if (!f.title) { toast('اكتب عنواناً للإعلان', true); $('fTitle').focus(); return; }
       if (f.link && !/^https?:\/\//i.test(f.link)) { toast('الرابط يجب أن يبدأ بـ https://', true); return; }
-      const btn = $('publish'); btn.disabled = true; const was = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> جارٍ النشر…';
+      // the button keeps its own parts (resetForm writes into #pubText): only its words change while publishing
+      const btn = $('publish'); btn.disabled = true; const was = $('pubText').textContent; $('pubText').textContent = 'جارٍ النشر…'; btn.classList.add('busy');
       try {
         const now = Date.now();
         const n = {
@@ -458,7 +460,7 @@
         toast(editing ? 'تم تحديث الإعلان' : 'تم النشر. يصل الطلاب خلال دقائق.');
         resetForm();
       } catch (e) { toast(e.message, true); }
-      finally { btn.disabled = false; btn.innerHTML = was; }
+      finally { btn.disabled = false; btn.classList.remove('busy'); if ($('pubText').textContent === 'جارٍ النشر…') $('pubText').textContent = was; }
     };
 
     // ---------- the published list ----------
