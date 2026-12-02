@@ -358,3 +358,17 @@ img { max-width: 100%; }
 .btn--tg:hover { background: rgba(42,171,238,.2); box-shadow: 0 10px 30px rgba(42,171,238,.3); }
 .btn--tg svg { width: 24px; height: 24px; flex: none; }
 .foot .btn--tg { margin: 8px auto 4px; }
+
+/* the two downloads: the app with her core brain, or the app alone */
+.dl-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin: 22px auto 0; text-align: right; }
+.dl-choice { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 18px; border-radius: 22px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(180deg, rgba(20,23,44,.92), rgba(10,11,22,.95)); border: 1.5px solid rgba(255,255,255,.12); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.dl-choice:hover { transform: translateY(-3px); border-color: rgba(233,207,148,.5); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+.dl-choice svg { width: 34px; height: 34px; color: var(--gold); }
+.dl-choice b { font-size: 1.2em; font-weight: 900; }
+.dl-choice span { color: var(--muted); font-size: .92em; line-height: 1.6; }
+.dl-choice em { direction: ltr; align-self: flex-start; font-style: normal; font-weight: 900; color: var(--green); margin-top: auto; }
+.dl-choice--main { border-color: rgba(255,31,85,.7); background: linear-gradient(160deg, rgba(255,31,85,.22), rgba(10,11,22,.95) 60%); box-shadow: 0 14px 40px rgba(255,31,85,.25); }
+.dl-choice--main svg { color: #ff6a8f; }
+.dl-badge { position: absolute; top: -12px; left: 18px; padding: 3px 12px; border-radius: 999px; font-size: .78em; font-weight: 900; color: #1a1408 !important; background: var(--gold); }
+@media (max-width: 640px) { .dl-choices { grid-template-columns: 1fr; } }

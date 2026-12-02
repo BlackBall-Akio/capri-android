@@ -87,22 +87,24 @@ function say(text) {
 }
 
 const isAndroid = /android/i.test(navigator.userAgent);
-const apk = document.getElementById('apkLink');
-apk.setAttribute('href', APK_URL);
+// two downloads: the app with her core brain inside, or the app alone (both from the latest release)
+const RELEASE = APK_URL.replace(/[^/]+$/, '');
+const apks = [...document.querySelectorAll('[data-apk]')];
+apks.forEach((a) => a.setAttribute('href', RELEASE + a.dataset.apk));
 let apkReady = null; // is the APK on the site yet
 if (/^https?:/i.test(APK_URL)) apkReady = true; // a GitHub Release link: there (another site can't be asked)
 else fetch(APK_URL, { method: 'HEAD' }).then((r) => { apkReady = r.ok; }).catch(() => { apkReady = false; });
 
 document.querySelectorAll('[data-download]').forEach((a) => {
   a.addEventListener('click', (e) => {
-    if (a !== apk) return; // the hero's button goes down to the download section
+    if (!a.dataset.apk) return; // the hero's button goes down to the download section
     if (apkReady === false) {
       e.preventDefault();
       say('النسخة الأولى من التطبيق قيد الإعداد، وستتوفر هنا قريباً.');
       return;
     }
     if (!isAndroid) say('هذا التطبيق لهواتف أندرويد: افتح هذا الموقع من Chrome على هاتفك لتثبيته.');
-    else say('بعد اكتمال التحميل افتح الملف، واسمح بالتثبيت من Chrome عند الطلب.');
+    else say(a.dataset.apk.includes('bonsai') ? 'ملف كبير (≈ 590 MB): الأفضل عبر الواي فاي. بعد اكتمال التحميل افتح الملف واسمح بالتثبيت.' : 'بعد اكتمال التحميل افتح الملف، واسمح بالتثبيت من Chrome عند الطلب.');
   });
 });
 if (!isAndroid) document.getElementById('dlNote').textContent = 'أنت على حاسبة: افتح هذا الموقع من Chrome على هاتفك الأندرويد لتثبيت التطبيق.';

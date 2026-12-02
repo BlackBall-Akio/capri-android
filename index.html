@@ -162,13 +162,24 @@
     <section id="download" class="section download">
       <h2 class="title"><span>حمّل كابري</span></h2>
       <img src="img/intro-happy.webp" alt="" class="download__art" aria-hidden="true">
-      <p class="sub" id="dlNote">ملف التطبيق (APK) صغير، والنسخة تُنزَّل بعد التثبيت من داخل التطبيق.</p>
-      <a class="btn btn--big" href="downloads/capri-android.apk" data-download id="apkLink" download>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        تحميل التطبيق · APK
-      </a>
+      <p class="sub" id="dlNote">اختر نسختك: التطبيق مع ذكائه الأساسي جاهزاً من أول فتح، أو التطبيق وحده وتنزّل الذكاء الذي تريده من داخله.</p>
+      <div class="dl-choices">
+        <a class="dl-choice dl-choice--main" href="#" data-download data-apk="capri-android-bonsai.apk" download>
+          <span class="dl-badge">الأسهل · موصى بها</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.2 8v8L12 21.2 3.8 16V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6 13.1 12 12 14.4 10.9 12z" fill="currentColor"/></svg>
+          <b>التطبيق + الذكاء الأساسي</b>
+          <span>يعمل فوراً بلا إنترنت، دون أي تنزيل إضافي. الذكاء: Bonsai 2B.</span>
+          <em>≈ 590 MB</em>
+        </a>
+        <a class="dl-choice" href="#" data-download data-apk="capri-android.apk" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>التطبيق فقط</b>
+          <span>صغير، وتختار الذكاء من داخله: Bonsai أو Qwen3 أو Gemma (يقرأ الصور)، أو نموذجك الخاص.</span>
+          <em>42 MB</em>
+        </a>
+      </div>
       <p class="dl-count" id="dlCount" hidden><b id="dlNum">0</b> تحميل حتى الآن</p>
-      <p class="fine">Android 7 أو أحدث · معالج 64-bit · التطبيق 41 MB + النسخة 1.3 أو 3.3 GB</p>
+      <p class="fine">Android 7 أو أحدث · معالج 64-bit · النسخ: Bonsai 0.5 GB · Qwen3 1.3 GB · Gemma 3.3 GB</p>
     </section>
 
     <!-- ====== installing from Chrome ====== -->
@@ -197,6 +208,7 @@
     <img src="img/icon.png" alt="" width="40" height="40">
     <p><b>CAPRI</b> · جامعة المعقل · قسم هندسة الأمن السيبراني · البصرة، العراق</p>
     <a class="btn btn--tg btn--small" href="https://t.me/BlackWallCTF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8c3.5-1.5 5.8-2.5 7-3 3.3-1.4 4-1.6 4.5-1.6.1 0 .3 0 .5.2.1.1.2.3.2.4v.6c-.2 2-1 6.9-1.4 9.2-.2.9-.5 1.3-.9 1.3-.8.1-1.4-.5-2.1-1-1.2-.8-1.8-1.3-3-2-1.3-.9-.5-1.4.3-2.2.2-.2 3.6-3.3 3.7-3.6v-.3c-.1-.1-.2-.1-.3 0-.1 0-2 1.3-5.6 3.7-.5.4-1 .5-1.4.5-.5 0-1.4-.3-2-.5-.8-.3-1.5-.4-1.4-.9 0-.3.4-.5 1.1-.8Z"/></svg>قناة التليجرام · @BlackWallCTF</a>
+    <p class="fine" dir="ltr">Core AI: Created using Bonsai by Prism ML (Apache-2.0)</p>
     <p class="fine">تطوير Akio · شخصية كابري من عالم Cyberpunk: Edgerunners وحقوقها لأصحابها، وهذا مشروع طلابي غير تجاري.</p>
   </footer>
 
