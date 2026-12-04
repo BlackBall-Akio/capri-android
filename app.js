@@ -104,7 +104,7 @@ document.querySelectorAll('[data-download]').forEach((a) => {
       return;
     }
     if (!isAndroid) say('هذا التطبيق لهواتف أندرويد: افتح هذا الموقع من Chrome على هاتفك لتثبيته.');
-    else say(a.dataset.apk.includes('bonsai') ? 'ملف كبير (≈ 590 MB): الأفضل عبر الواي فاي. بعد اكتمال التحميل افتح الملف واسمح بالتثبيت.' : 'بعد اكتمال التحميل افتح الملف، واسمح بالتثبيت من Chrome عند الطلب.');
+    else say(a.dataset.apk.includes('bonsai') ? 'ملف كبير (561 MB): عبر Chrome والواي فاي. تأكد بعد التحميل أن حجمه 561 MB، ثم افتحه واسمح بالتثبيت.' : 'بعد اكتمال التحميل افتح الملف، واسمح بالتثبيت من Chrome عند الطلب.');
   });
 });
 if (!isAndroid) document.getElementById('dlNote').textContent = 'أنت على حاسبة: افتح هذا الموقع من Chrome على هاتفك الأندرويد لتثبيت التطبيق.';
