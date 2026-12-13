@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Capri AMIU · المنصة الجامعية الذكية</title>
-  <meta name="description" content="Capri AMIU: مكتبتك الجامعية ودرجاتك وإعلاناتك ومساعد Capri AI الأكاديمي في تطبيق واحد على أندرويد، مع ذكاء محلي يعمل بلا إنترنت.">
+  <title>كابري للأندرويد · CAPRI Android</title>
+  <meta name="description" content="كابري، مساعدك الذكي من جامعة المعقل، على هاتفك الأندرويد: يعمل بلا إنترنت، يحلّل صور الأسئلة ويساعدك في الحل والبرمجة.">
   <meta name="theme-color" content="#07080f">
   <link rel="icon" href="img/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="shards" aria-hidden="true"></canvas>
@@ -18,7 +18,7 @@
   <header class="nav">
     <a class="brand" href="#top" aria-label="كابري">
       <img src="img/icon.png" alt="" width="36" height="36">
-      <span><b>Capri</b> <i>AMIU</i></span>
+      <span><b>CAPRI</b> <i>Android</i></span>
     </a>
     <nav class="links">
       <a href="#features">المميزات</a>
@@ -34,8 +34,8 @@
     <section class="hero">
       <div class="hero__text">
         <p class="eyebrow">جامعة المعقل · قسم هندسة الأمن السيبراني</p>
-        <h1 class="glitch" data-text="مكتبة جامعة المعقل في جيبك">مكتبة جامعة المعقل في جيبك</h1>
-        <p class="lead"><b>Capri AMIU</b> يفتح كمكتبة جامعية: محاضرات قسمك ومرحلتك، ودرجاتك، وإعلانات الدكتور ورئيس القسم. وفيه زر <b>Capri AI</b> للذكاء الاصطناعي: يعمل بالإنترنت عبر خدمات مجانية (Gemini وGroq وOllama وغيرها)، وبلا إنترنت بنموذج تضيفه أنت إن أردت. لا يُطلب منك تنزيل أي ذكاء كي يعمل التطبيق.</p>
+        <h1 class="glitch" data-text="كابري على هاتفك">كابري على هاتفك</h1>
+        <p class="lead">مساعدك الذكي يعمل <b>بلا إنترنت</b>. صوّر سؤالك وكابري تحلّله وتشرح لك الحل خطوة بخطوة، وتساعدك في كتابة الأكواد وفهمها، أينما كنت.</p>
         <div class="cta">
           <a class="btn btn--big" href="#download" data-download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.3 6.6a.5.5 0 1 0-.9-.5l-1.7 3A10.4 10.4 0 0 0 12 8a10.4 10.4 0 0 0-4.7 1.1L5.6 6.1a.5.5 0 1 0-.9.5l1.7 2.9A9 9 0 0 0 2 16.6h20a9 9 0 0 0-4.4-7.1ZM7.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
@@ -45,54 +45,55 @@
           <a class="btn btn--tg" href="https://t.me/BlackWallCTF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8c3.5-1.5 5.8-2.5 7-3 3.3-1.4 4-1.6 4.5-1.6.1 0 .3 0 .5.2.1.1.2.3.2.4v.6c-.2 2-1 6.9-1.4 9.2-.2.9-.5 1.3-.9 1.3-.8.1-1.4-.5-2.1-1-1.2-.8-1.8-1.3-3-2-1.3-.9-.5-1.4.3-2.2.2-.2 3.6-3.3 3.7-3.6v-.3c-.1-.1-.2-.1-.3 0-.1 0-2 1.3-5.6 3.7-.5.4-1 .5-1.4.5-.5 0-1.4-.3-2-.5-.8-.3-1.5-.4-1.4-.9 0-.3.4-.5 1.1-.8Z"/></svg>قناة التليجرام</a>
         </div>
         <ul class="chips">
-          <li>📚 مكتبة قسمك ومرحلتك</li>
-          <li>🤖 Capri AI بالإنترنت (مجاني)</li>
-          <li>📊 درجاتك الشخصية</li>
-          <li>🔔 إعلانات وإشعارات</li>
-          <li>📴 نموذج محلي اختياري</li>
+          <li>⚡ بلا إنترنت</li>
+          <li>📷 يحلّل الصور</li>
+          <li>💻 مساعد برمجي</li>
+          <li>🔒 خصوصيتك على هاتفك</li>
         </ul>
       </div>
       <div class="hero__art" aria-hidden="true">
         <div class="ring"></div>
         <div class="ring ring--2"></div>
-        <img class="capri" id="capri" src="img/amiu-logo.png" alt="" style="border-radius:28px">
-        <div class="tag">AMIU<span>library · AI</span></div>
+        <img class="capri" id="capri" src="img/intro-wave1.webp" alt="">
+        <img class="capri capri--ghost capri--red" src="img/intro-wave1.webp" alt="">
+        <img class="capri capri--ghost capri--green" src="img/intro-wave1.webp" alt="">
+        <div class="tag">CAPRI<span>online · offline</span></div>
       </div>
     </section>
 
     <!-- ====== what she does ====== -->
     <section id="features" class="section">
-      <h2 class="title"><span>ماذا في Capri AMIU؟</span></h2>
+      <h2 class="title"><span>ما الذي تفعله كابري؟</span></h2>
       <div class="grid">
         <article class="card">
-          <div class="card__icon">📚</div>
-          <h3>مكتبة جامعية منظمة</h3>
-          <p>محاضرات وملخصات وملازم وأسئلة سابقة لكل مادة في مرحلتك. حمّلها مرة وافتحها دون إنترنت.</p>
-        </article>
-        <article class="card">
-          <div class="card__icon">🤖</div>
-          <h3>Capri AI: زر واحد</h3>
-          <p>محادثة ذكية بالإنترنت عبر Gemini أو Groq أو OpenRouter أو Ollama أو خدمة مجانية بلا مفتاح. تضع مفتاحك أنت، ولا يُحمَّل شيء.</p>
-        </article>
-        <article class="card">
-          <div class="card__icon">📊</div>
-          <h3>درجاتك لك وحدك</h3>
-          <p>الكورس والميد والفاينل والنتيجة. محمية ومشفّرة، ولا يراها أحد غيرك.</p>
-        </article>
-        <article class="card">
-          <div class="card__icon">🔔</div>
-          <h3>إعلانات من أصحابها</h3>
-          <p>من رئيس القسم والدكتور وممثل المرحلة، مع الأهمية والإشعارات العاجلة.</p>
+          <div class="card__icon">📷</div>
+          <h3>صوّر السؤال، واحصل على الحل</h3>
+          <p>التقط صورة لسؤال من الكتاب أو الشاشة أو ورقة الواجب، وكابري تقرؤها وتشرح الحل خطوة بخطوة بالعربي.</p>
         </article>
         <article class="card">
           <div class="card__icon">📴</div>
-          <h3>بلا إنترنت عند الحاجة</h3>
-          <p>إن أردت أن يعمل الذكاء دون اتصال، أضف نموذجاً محلياً واحداً (اختياري). وعند انقطاع الإنترنت يجيب تلقائياً، وصورك لا تغادر هاتفك.</p>
+          <h3>بلا إنترنت أبداً</h3>
+          <p>العقل كله داخل هاتفك. بعد تنزيل النسخة مرة واحدة، تعمل كابري في أي مكان: في القاعة، في السيارة، بلا باقة.</p>
         </article>
         <article class="card">
-          <div class="card__icon">🔐</div>
-          <h3>دخول ببريدك الجامعي</h3>
-          <p>بريدك الجامعي ثم رمز من 6 أرقام يصل إلى بريدك، وواجهتك تظهر حسب قسمك ومرحلتك وصلاحياتك.</p>
+          <div class="card__icon">💻</div>
+          <h3>مساعدك البرمجي</h3>
+          <p>Python و C++ و Java و HTML وغيرها: تكتب الكود، تشرحه، وتجد الخطأ في كودك وتصلحه معك.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🔒</div>
+          <h3>خصوصيتك كاملة</h3>
+          <p>صورك وأسئلتك لا تغادر هاتفك. لا حسابات، ولا خوادم، ولا تتبّع.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">🎓</div>
+          <h3>بروح جامعة المعقل</h3>
+          <p>أسلوب أكاديمي رسمي، بالعربية الفصحى، مخصّص لطلبة الجامعة ولمادتك.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">💭</div>
+          <h3>تفكّر قبل أن تجيب</h3>
+          <p>شغّل «التفكير» للأسئلة الصعبة فتتأنى كابري في الحل، أو أطفئه لإجابات أسرع.</p>
         </article>
       </div>
     </section>
@@ -101,49 +102,39 @@
     <section class="section showcase">
       <div class="phone" aria-label="شكل التطبيق">
         <div class="phone__screen">
-          <div class="app-top"><img src="img/icon.png" alt=""><div><b>مكتبة جامعة المعقل</b><span>✦ Capri AI</span></div></div>
-          <div class="bubble bubble--me">📚 البرمجة · المحاضرة 2<br>📄 ملخص الشبكات · PDF<br>📊 درجاتي</div>
+          <div class="app-top"><img src="img/face-look.png" alt=""><div><b>CAPRI</b><span>بلا إنترنت · Gemma 3</span></div></div>
+          <div class="bubble bubble--me"><img src="img/cutin-eyes.png" alt="" class="snap">حلّلي هذا السؤال</div>
           <div class="bubble bubble--her">
-            <b>✦ Capri AI:</b> اشرح لي قانون نيوتن الثاني
-            <br><code>F = m · a</code>
-            <br>القوة = الكتلة × التسارع = <b>10 N</b> ✓
+            <b>الحل:</b> نطبّق قانون نيوتن الثاني <code>F = m · a</code>
+            <br>١) الكتلة 5 kg، التسارع 2 m/s²
+            <br>٢) القوة = 5 × 2 = <b>10 N</b> ✓
           </div>
           <div class="typing"><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="phone phone--2" aria-label="تنزيل النسخة داخل التطبيق">
         <div class="phone__screen phone__screen--dl">
-          <img src="img/amiu-logo.png" alt="" class="dl-art" style="border-radius:22px">
-          <h4>إعدادات الذكاء</h4>
-          <p>Gemini · Groq · Ollama · مجاني</p>
-          <div class="bar"><i id="demoBar" style="width:100%"></i></div>
-          <small>بلا تنزيل · يعمل فوراً</small>
+          <img src="img/cutin-grin.png" alt="" class="dl-art">
+          <h4>تنزيل عقل كابري</h4>
+          <p>النسخة الكاملة · Gemma 3</p>
+          <div class="bar"><i id="demoBar"></i></div>
+          <div class="dl-meta"><span id="demoPct">0%</span><span id="demoSize">0 / 3.3 GB</span></div>
+          <small>يمكنك الإيقاف والمتابعة لاحقاً</small>
         </div>
       </div>
       <div class="showcase__text">
-        <h2 class="title"><span>أسود وذهبي، بهوية الجامعة</span></h2>
-        <p>يفتح التطبيق على مكتبة الجامعة مباشرة، وزر Capri AI في الأعلى يفتح المحادثة. إعدادات الذكاء تتيح اختيار الخدمة المجانية التي تريدها، أو إضافة نموذج محلي للعمل بلا إنترنت.</p>
+        <h2 class="title"><span>تطبيق بفخامة كابري</span></h2>
+        <p>نفس شخصية كابري على حاسبتك: الألوان، الحركة، الأيقونة. وتنزيل «العقل» يتم من داخل التطبيق نفسه، مثل ملفات الألعاب الكبيرة: يمكنك إيقافه ومتابعته، ويكمل من حيث توقف.</p>
       </div>
     </section>
 
     <!-- ====== the two versions ====== -->
     <section id="versions" class="section">
-      <h2 class="title"><span>الذكاء الاصطناعي: بالإنترنت أو بلا إنترنت</span></h2>
-      <p class="sub">التطبيق يعمل فور تثبيته، ولا يطلب منك تنزيل أي نموذج. بالإنترنت يستخدم Capri AI خدمة مجانية تختارها. وإن أردت أن يعمل دون إنترنت فأضف نموذجاً محلياً من «إعدادات الذكاء»، وهذا اختياري.</p>
+      <h2 class="title"><span>اختر نسختك</span></h2>
+      <p class="sub">التطبيق نفسه صغير. بعد تثبيته يطلب منك تنزيل نسخة واحدة على الأقل من «عقل» كابري، من داخل التطبيق. ويمكنك تنزيل الاثنتين والتبديل بينهما.</p>
       <div class="versions">
-        <article class="version version--best">
-          <p class="version__tag">بالإنترنت · الافتراضي · مجاني</p>
-          <h3>Gemini · Groq · Ollama…</h3>
-          <p class="version__size">بلا تنزيل</p>
-          <ul>
-            <li>✓ يعمل فوراً: خدمة مجانية بلا مفتاح</li>
-            <li>✓ أضف مفتاحك المجاني من Gemini أو Groq أو OpenRouter</li>
-            <li>✓ Ollama على حاسوبك أو خادمك</li>
-            <li>✓ قراءة الصور مع Gemini</li>
-          </ul>
-        </article>
         <article class="version">
-          <p class="version__tag">نموذج محلي · اختياري · خفيف</p>
+          <p class="version__tag">الخفيفة</p>
           <h3>Qwen3 · 1.7B</h3>
           <p class="version__size">≈ 1.3 GB</p>
           <ul>
@@ -153,8 +144,8 @@
             <li class="no">✗ لا يقرأ الصور، وأقل دقة في العربية من الكاملة</li>
           </ul>
         </article>
-        <article class="version">
-          <p class="version__tag">نموذج محلي · اختياري · كامل</p>
+        <article class="version version--best">
+          <p class="version__tag">الكاملة · الموصى بها</p>
           <h3>Gemma 3 · 4B</h3>
           <p class="version__size">≈ 3.3 GB</p>
           <ul>
@@ -169,18 +160,18 @@
 
     <!-- ====== the download ====== -->
     <section id="download" class="section download">
-      <h2 class="title"><span>حمّل Capri AMIU</span></h2>
-      <img src="img/amiu-logo.png" alt="" class="download__art" aria-hidden="true" style="border-radius:28px;max-width:200px">
-      <p class="sub" id="dlNote">الإصدار 2.8: المكتبة والدرجات والإعلانات (بحساب جامعي: بريدك وكلمة مرور واسمك ومرحلتك)، وCapri AI بالإنترنت عبر خدمة مجانية أو بنموذج محلي اختياري. يُثبَّت بجانب النسخة القديمة دون حذفها (حجمه نحو 41 MB).</p>
+      <h2 class="title"><span>حمّل كابري</span></h2>
+      <img src="img/intro-happy.webp" alt="" class="download__art" aria-hidden="true">
+      <p class="sub" id="dlNote">ثبّت التطبيق (42 MB)، وعند أول فتح ينزّل ذكاءه الأساسي وحده ويفتح الدردشة. بعدها يعمل بلا إنترنت.</p>
       <div class="dl-choices">
         <a class="dl-choice dl-choice--main" href="#" data-download data-apk="capri-android.apk" download>
           <span class="dl-badge">موصى بها</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.2 8v8L12 21.2 3.8 16V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6 13.1 12 12 14.4 10.9 12z" fill="currentColor"/></svg>
-          <b>Capri AMIU</b>
-          <span>تطبيق واحد جاهز: لا ينزّل شيئاً عند أول فتح. الذكاء بالإنترنت فوراً، والنموذج المحلي اختياري من الإعدادات.</span>
-          <em>41 MB</em>
+          <b>التطبيق + الذكاء الأساسي</b>
+          <span>تطبيق صغير، وعند أول فتح ينزّل الذكاء Bonsai (0.5 GB) تلقائياً: يكمل من حيث توقف إذا انقطع الإنترنت، ويتحقق من سلامة الملف.</span>
+          <em>42 MB + 0.5 GB</em>
         </a>
-        <a class="dl-choice" href="#" data-download data-apk="capri-android-bonsai.apk" download hidden>
+        <a class="dl-choice" href="#" data-download data-apk="capri-android-bonsai.apk" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <b>ملف كامل للمشاركة</b>
           <span>التطبيق والذكاء في ملف واحد، لتشاركه مع أصدقائك بلا إنترنت. نزّله عبر Chrome والواي فاي، وتأكد أن حجمه 561 MB، واترك مساحة 1.5 GB.</span>
@@ -188,7 +179,7 @@
         </a>
       </div>
       <p class="dl-count" id="dlCount" hidden><b id="dlNum">0</b> تحميل حتى الآن</p>
-      <p class="fine">Android 7 أو أحدث · معالج 64-bit · النماذج المحلية الاختيارية: Bonsai 0.5 GB · Qwen3 1.3 GB · Gemma 3.3 GB</p>
+      <p class="fine">Android 7 أو أحدث · معالج 64-bit · النسخ: Bonsai 0.5 GB · Qwen3 1.3 GB · Gemma 3.3 GB</p>
     </section>
 
     <!-- ====== installing from Chrome ====== -->
@@ -222,6 +213,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=6"></script>
+  <script src="app.js"></script>
 </body>
 </html>
