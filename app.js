@@ -9,7 +9,7 @@ const APK_URL = 'https://github.com/BlackBall-Akio/capri-android/releases/latest
 // download bar on the phone, and the download button (Android only; a notice while the APK isn't there).
 
 // ---------- her wave: the drawings swapped like cels ----------
-const frames = ['img/intro-wave1.webp', 'img/intro-wave2.webp', 'img/intro-wave3.webp', 'img/intro-wave2.webp'];
+const frames = ['img/amiu-logo.png']; // the emblem (the waving mascot frames are gone)
 frames.forEach((src) => { const i = new Image(); i.src = src; }); // loaded before they're shown
 const her = document.querySelectorAll('.capri');
 let f = 0;
@@ -64,18 +64,6 @@ function draw() {
 addEventListener('resize', resize);
 resize();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
-
-// ---------- the demo download on the phone, like a game's files ----------
-const bar = document.getElementById('demoBar');
-const pct = document.getElementById('demoPct');
-const sizeEl = document.getElementById('demoSize');
-let p = 0;
-setInterval(() => {
-  p = p >= 100 ? 0 : Math.min(100, p + 0.6 + Math.random() * 1.6);
-  bar.style.width = `${p}%`;
-  pct.textContent = `${Math.floor(p)}%`;
-  sizeEl.textContent = `${((p / 100) * 3.3).toFixed(2)} / 3.3 GB`;
-}, 120);
 
 // ---------- the download ----------
 const toast = document.getElementById('toast');
